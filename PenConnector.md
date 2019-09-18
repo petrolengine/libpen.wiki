@@ -1,7 +1,16 @@
 # Struct
+
+### PenConntecor_t
+
 ```c
 typedef struct {
-
+    PenContext_t ctx_;
+#if HAVE_SYS_UN_H
+    bool is_unix_;
+#endif
+    bool is_connected_;
+    bool is_writeable_;
+    void *user_;
 } PenConnector_t
 ```
 
@@ -35,13 +44,5 @@ void pen_connector_send(PenConnector_t *self, const void *data, size_t len)
 
 ```c
 void pen_connector_broadcast(uint8_t tp, const void *data, size_t len)
-```
-
-# Callbacks
-
-```c
-typedef void (*on_connect)(void);
-typedef void (*on_disconnect)(void);
-typedef void (*on_message)(void);
 ```
 

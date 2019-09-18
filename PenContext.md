@@ -36,9 +36,11 @@ typedef struct {
 
 ```c
 typedef struct {
-    atummic_uint ref_;
+    atomic_uint ref_;
     PenEvent_t ev_;
     PenReader_t rd_;
+    PenUserCallback_t *cbs_;
+    void *user_;
 } PenContext_t;
 ```
 
@@ -53,18 +55,43 @@ typedef struct {
     on_tcp_message_cb  tcp_message;
     on_tcp_direct_cb   tcp_direct;
     on_http_message_cb http_message;
-} penReaderCallback_t;
+} PenReaderCallback_t;
+```
+
+### PenUserCallback_t
+
+```c
+typedef struct {
+    on_message msg;
+    on_message_direct msg_direct;
+    on_close close;
+} PenUserCallback_t;
 ```
 
 # Callbacks
 
+### Event
+
 ```c
 typedef void (*on_event_cb)(PenContext_t *ctx);
+```
+
+### Reader
+
+```c
+typedef void (*on_tcp_message_cb)(PenContext_t *ctx, PenTcpHeader_t *hdr, void *data);
+typedef void (*on_tcp_direct_cb)(PenContext_t *ctx, void *data, size_t len);
+typedef void (*on_http_message_cb)(PenContext_t *ctx, void *data);
 typedef void (*on_read_finish_cb)(PenContext_t *ctx);
 typedef void (*on_close_cb)(PenContext_t *ctx);
-typedef void (*on_tcp_message_cb)(PenContext_t *ctx, PenTcpHeader_t *hdr, void *data);
-typedef void (*on_tcp_direct_cb)(PenContext_t *ctx, void *data, ssize_t len);
-typedef void (*on_http_message_cb)(PenContext_t *ctx, void *data);
+```
+
+### Client
+
+```c
+typedef void (*on_message)(void *user, void *hdr, void *data);
+typedef void (*on_message_direct)(void *user, void *data, unsigned long len);
+typedef void (*on_close)(void *user);
 ```
 
 # Enums
